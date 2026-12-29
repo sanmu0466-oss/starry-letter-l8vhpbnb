@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 1Q17 15 31 16Q17 17 16 31Q15 17 1 16Q15 15 16 1%22 fill=%22%23ffbed1%22/%3E%3C/svg%3E">
+<title>粉蓝星河</title>
+<style>*{box-sizing:border-box}
+:root{color:#fff8f6;font-family:"Microsoft YaHei",sans-serif;--paper:#fffcf3}
+body{margin:0;overflow:hidden;background:#162950;user-select:none}
+@media (pointer:coarse),(max-width:1024px){
+ html{height:100%;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ body{position:fixed;inset:0}
+ #start,#mode button,#roseKey,#endRose{touch-action:manipulation}
+}
+#cosmos{left:50%;top:50%;transform:translate(-50%,-50%);will-change:transform;background:radial-gradient(ellipse at 20% 93%,#ef609336,transparent 56%),radial-gradient(ellipse at 85% 18%,#388dd933,transparent 58%),linear-gradient(#0b164037,#1c1a5152),var(--star-sky,none) center/cover #21355b}
+#stage{position:absolute;top:50%;left:50%;width:1920px;height:1080px;transform-origin:50%;overflow:visible}
+main>*{position:absolute;pointer-events:none}
+#universe{left:50%;top:50%;transform:translate(-50%,-50%)}
+#cosmos{z-index:-2}
+#air,#last,#cards,#orbit,#cover,#garden{inset:0}
+#refrain{inset:0;width:1920px;height:1080px;pointer-events:none}
+#cover[inert] button{pointer-events:none}
+button{pointer-events:auto;cursor:pointer;border:0;font:inherit;color:inherit;background:none;padding:0}
+button:focus-visible{outline:3px solid #bde9ff;outline-offset:6px}
+#start{position:absolute;left:50%;top:calc(50% - 14px);transform:translate(-50%,-50%);width:550px;height:520px;border-radius:50%}
+#start span{position:absolute;left:50%;top:calc(100% + 42px);transform:translate(-50%,6px);white-space:nowrap;font:27px/1.7 STKaiti,KaiTi,serif;letter-spacing:5px;color:#ffefea;text-shadow:0 2px 10px #0c173a,0 0 16px #fca2ce75;opacity:0;transition:opacity .35s,transform .45s}
+#start:is(:disabled,:hover,:focus-visible) span{opacity:.9;transform:translate(-50%,0)}
+@media (hover:none){#start span{opacity:.85}}
+#start:disabled{opacity:.7}
+#start:before,#roseKey:before,#endRose:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,#fff2cd38,#ff96c02b 36%,transparent 72%);opacity:0;transform:scale(.78);transition:opacity .35s,transform .5s}
+:is(#start,#roseKey,#endRose):enabled:is(:hover,:focus-visible):before{opacity:1;transform:scale(1.12)}
+#mode{position:absolute;right:40px;bottom:26px;display:flex;align-items:center;gap:20px;color:#c3d5ed;font:22px/1.4 "Microsoft YaHei",sans-serif;text-shadow:0 2px 7px #06142d,0 0 16px #06142dcc}
+#mode button{display:flex;align-items:center;gap:10px;padding:0 6px;height:56px;letter-spacing:1px;transition:color .25s;text-shadow:inherit}
+#mode button:hover,#mode button[aria-pressed=true]{color:#fff6ea}
+#mode button:before{content:"";height:15px;width:15px;background:#b7dafe;clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);opacity:.48;transition:.3s}
+#mode button[aria-pressed=true]:before{background:#ffd2dd;transform:scale(1.38);opacity:1}
+@media (pointer:coarse),(max-width:1024px){
+ #mode{transform-origin:100% 100%;transform:scale(var(--modeScale,1.55));right:54px;bottom:28px;gap:12px}
+ #mode button{letter-spacing:.75px;padding:0 5px;height:64px}
+ #start span{font-size:34px}
+}
+#tools{position:fixed;top:14px;right:20px;display:flex;align-items:center;gap:4px;transition:opacity .28s;opacity:0;pointer-events:none;filter:drop-shadow(0 1px 5px #081533)}
+#tools button{pointer-events:none;width:38px;height:38px;display:flex;align-items:center;justify-content:center;transition:color .2s,filter .2s}
+body:not(.idle) #tools.edge,#tools:has(:focus-visible,.armed),#tools.paused{opacity:1}
+@media (hover:hover) and (pointer:fine){
+ #tools.paused:not(.edge):not(:has(:focus-visible,.armed)) button{opacity:0}
+}
+#clock{font-size:14px;letter-spacing:1px;font-variant-numeric:tabular-nums;text-shadow:0 0 9px #061331}
+body:not(.idle) #tools.edge button,#tools:has(:focus-visible,.armed) button{pointer-events:auto}
+#tools button:not(:disabled):hover,#tools #again.armed{color:#ffc1d9;filter:drop-shadow(0 0 5px #ffbbd3)}
+#tools button:disabled{color:#adbeda86;cursor:default}
+#tools svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:none),(pointer:coarse){
+ #tools{top:max(6px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));gap:1px}
+ #tools button{width:44px;height:44px;touch-action:manipulation}
+ #clock{max-width:calc(100vw - 204px);font-size:12px;line-height:1.45;text-align:right}
+ body:not(.idle) #tools{opacity:1}
+ body:not(.idle) #tools button{pointer-events:auto}
+}
+[hidden]{display:none!important}
+.idle{cursor:none}
+#status{position:fixed;bottom:4%;left:50%;transform:translateX(-50%);max-width:78%;padding:9px 22px;background:#111a38d9;color:white;line-height:1.7;font-size:15px;border-radius:18px}
+#status:empty{display:none}
+#dedication,#ending{width:100%;text-align:center;top:914px;font:52px/1.4 "STKaiti","KaiTi",serif;letter-spacing:7px;text-shadow:0 0 20px #ffb5d5}
+#dedication{top:940px}
+#ending{left:200px;width:1520px;translate:0 -100%;font-size:58px;letter-spacing:5px;text-wrap:balance;overflow-wrap:anywhere;color:#fff7ef;text-shadow:0 2px 14px #071840,0 0 35px #ffaac58a;background:radial-gradient(ellipse,#101f4c99,transparent 72%);padding:120px 0}
+#ending:after{content:"";position:absolute;bottom:84px;width:340px;left:calc(50% - 170px);height:2px;transform:scaleX(var(--stroke,0));background:linear-gradient(90deg,transparent,#ffd6d5 45%,#fff9ea,#ccdfff 55%,transparent);box-shadow:0 0 18px #fca2ce6b}
+#ending:before{content:"";position:absolute;bottom:70px;left:calc(50% - 13px);width:26px;height:30px;background:#fff9ea;clip-path:polygon(50% 0,61% 40%,100% 50%,61% 60%,50% 100%,39% 60%,0 50%,39% 40%);transform:scale(var(--stroke,0))}
+.ink{left:1178px;top:493px;transform:translateY(-50%);width:684px;letter-spacing:1.5px;white-space:pre-wrap;text-wrap:pretty;overflow-wrap:anywhere;line-break:strict;font:41px/1.82 STKaiti,KaiTi,"Kaiti SC","Microsoft YaHei",serif;color:#fff8f1;text-shadow:0 2px 10px #091f48,0 0 22px #0a1e48}
+.ink:before{content:"";position:absolute;inset:-210px -142px;background:radial-gradient(ellipse,#0b224dc4,transparent 72%);z-index:-1}
+.ink:not(.letter){text-align:center}
+.ink .bud{display:block;width:314px;margin:0 auto 32px;filter:drop-shadow(0 0 9px #ff97b772);clip-path:inset(-12px 0)}
+.bud .answer{opacity:calc(.58 + var(--reply,.5)*.42)}
+.bud .answer+.answer{opacity:calc(1 - var(--reply,.5)*.42)}
+.ink img.bud{width:338px;height:90px;filter:none;margin:-12px auto 20px}
+.ink.letter{left:1304px;width:566px;top:524px;font-size:35px;line-height:1.72;letter-spacing:.8px;color:#fffaf4;
+ text-shadow:0 2px 4px #040d23,0 0 13px #071532,0 0 26px #091b39}
+#note:before{inset:-195px -200px;pointer-events:none;
+ background:radial-gradient(ellipse closest-side,#081431ed 14%,#0b1b3ede 55%,#0b1d4085 76%,transparent 100%)}
+#note:after{content:"";position:absolute;top:-5%;bottom:-5%;left:-43px;width:1px;background:linear-gradient(transparent,#ffddc6ac 31%,#ffedce 50%,#ffddc6ac 69%,transparent);box-shadow:0 0 8px #ffcdcd38;pointer-events:none}
+@media(max-width:1120px),(max-height:620px){
+ .ink.letter{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.56;letter-spacing:.5px;width:582px;left:1296px}
+}
+#stage.stacked #note{left:638px;width:1030px;line-height:1.58;letter-spacing:1px;transform:translate(-50%,-50%)}
+#stage.stacked #note:before{inset:-210px -480px;background:radial-gradient(ellipse closest-side,#06122bee 27%,#0a1639de 61%,transparent)}
+#stage.stacked #note:after{top:-41px;height:2px;width:85%;left:7.5%;background:linear-gradient(90deg,transparent,#ffdfc19c,#fff1dbcf,#ffdfc19c,transparent)}
+#stage.stacked #albumNav:not(.detail) #pickHint{font-size:35px}
+#note .salute{position:relative}
+#note .salute:after{content:"";display:inline-block;vertical-align:middle;margin-left:15px;width:32%;height:1px;background:linear-gradient(90deg,#ffe6c993,transparent)}
+#note .sign{padding-right:6px}
+.ink .salute{font-size:1.17em;color:#ffd8df}
+.ink .space{display:block;height:.62em}
+.ink .sign{text-align:right;margin-top:.62em;font:1.22em/1.4 STXingkai,"华文行楷",STKaiti,KaiTi,serif;color:#ffd7d9;letter-spacing:3px}
+.ink span{visibility:hidden}
+.ink .tip{position:relative}
+.ink .tip:after{content:"";position:absolute;right:-3px;top:9%;height:86%;width:2.4px;background:linear-gradient(transparent,#fff6ea 16%,#ffb5ce 88%,transparent);box-shadow:0 0 10px #fca1bf}
+.ink .tip:before{content:"";position:absolute;right:-7px;bottom:2%;width:10px;height:10px;border-radius:50%;background:#fff4df;box-shadow:0 0 10px #ffafce,0 0 25px #ff85c7}
+.card{position:absolute;left:-440px;top:-366px;width:880px;height:732px;padding:40px 36px 0;background:repeating-linear-gradient(33deg,#83673e05 0 1px,transparent 1px 3px),linear-gradient(120deg,#fffef8,#fff8eb);box-shadow:0 31px 66px #2f173d5e,0 3px 6px #1901263b;transform-origin:center;will-change:transform}
+.pic{width:100%;height:539px;background-image:none;background-size:408% 408%;background-repeat:no-repeat;background-color:#f3e7dc;box-shadow:inset 0 0 5px #56323332}
+.pic img{width:100%;height:100%;object-fit:cover}
+.card .caption{text-align:center;font:42px/150px "STKaiti","KaiTi",serif;color:#724e60;letter-spacing:4px}
+.card .tape{position:absolute;top:-32px;left:322px;width:236px;height:67px;background:radial-gradient(circle,#fff 4px,transparent 5px) center/33.7px 100% repeat-x,#9cd6f8d9;transform:rotate(-4deg);box-shadow:0 3px 6px #63465715}
+.card:nth-child(odd) .tape{background-color:#ffaec8db;transform:rotate(4deg)}
+.card:after{content:'✦';position:absolute;bottom:42px;left:43px;color:#e5ab62;font-size:54px;transform:rotate(-12deg)}
+.card:nth-child(3n+1):after{content:'';width:72px;height:60px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 60'%3E%3Cpath fill='none' stroke='%23ed8eb0' stroke-width='6' d='M35 26C23 6 5 4 5 19S20 37 33 26Q32 45 15 53M37 26C48 6 66 4 66 19S52 37 38 26Q40 45 55 53'/%3E%3Ccircle cx='36' cy='26' r='7' fill='%23fbaaca'/%3E%3C/svg%3E")}
+#steps{position:absolute;top:867px;width:100%;display:flex;align-items:center;justify-content:center;gap:5px}
+#steps canvas{width:236px;height:174px;position:relative}
+#line,#count{margin-top:60px}
+#line{display:flex;align-items:center;justify-content:space-between;width:650px;position:relative;height:2px;background:#98d5ff56}
+#line .point{position:relative;width:10px;height:10px;border-radius:50%;background:#a6cfeb;pointer-events:none}
+#line .point.on{background:#fff2d1;box-shadow:0 0 13px #ffc689}
+#line b{position:absolute;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;box-shadow:0 0 20px #ff78ba;background:repeating-radial-gradient(ellipse at 12% 42%,transparent 0 3px,#ffedef55 4px 5px),radial-gradient(circle at 30% 30%,#ffdbee,#f080b6)}
+#count{position:absolute;right:116px;color:#e0f2ff;font:25px Georgia;letter-spacing:4px}
+#line b{left:0;will-change:transform;pointer-events:none}
+#steps,.ink{will-change:opacity}
+
+/* Each print remains the same object from the orbit to the reading view. */
+#cards.picking .card{cursor:zoom-in;pointer-events:auto;touch-action:manipulation}
+#cards.picking .card:focus-visible{outline:9px solid #fff;outline-offset:14px}
+#cards.picking .card.seen:before{content:"";position:absolute;z-index:4;right:-67px;top:-78px;width:156px;height:169px;background:radial-gradient(#fffde0 4%,#ffd480 34%,#ffbca3 68%);clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+#cards .card.near{pointer-events:auto;cursor:zoom-out}
+.ink:before{pointer-events:none}
+.ink.writing{pointer-events:auto;cursor:pointer}
+#albumNav{left:70px;right:70px;top:944px;height:80px;display:flex;align-items:center;letter-spacing:2px}
+#seenCount{font-size:24px;letter-spacing:3px;color:#fff0e1;text-shadow:0 2px 10px #10214a}
+#pickHint{position:absolute;left:50%;top:93%;transform:translate(-50%,-50%);white-space:nowrap;text-shadow:0 0 14px #061638,0 0 31px #070e32;display:flex;gap:30px;align-items:center;font:36px/1.5 STKaiti,KaiTi,"Kaiti SC",serif;letter-spacing:4px;color:#fff5ea;transition:opacity .28s}
+#pickHint:before,#pickHint:after{content:"";width:75px;height:2px;background:linear-gradient(90deg,transparent,#ffddc1)}
+#pickHint:after{transform:rotate(180deg)}
+#pickHint.quiet{opacity:0}
+#albumNav:not(.detail){top:892px;left:63px;right:auto;width:1150px}
+#albumNav:not(.detail) #pickHint{top:50%;font-size:30px;letter-spacing:3px}
+#albumNav:not(.detail) #pickHint:before,#albumNav:not(.detail) #pickHint:after{width:55px}
+.detail #pickHint{left:0;top:50%;transform:translateY(-50%);font-size:24px;letter-spacing:2px}
+.detail #pickHint:before,.detail #pickHint:after{display:none}
+#roseKey{z-index:55;transform:translate(-50%,-50%);width:340px;height:212px;border-radius:50%}
+#endRose{pointer-events:auto;width:200px;height:170px;transform:translate(-50%,-50%);border-radius:50%}
+#steps.free{z-index:50}
+#line .point:after{content:"";position:absolute;inset:-6px;background:inherit;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%)}
+#line.active .point{pointer-events:auto;touch-action:manipulation}
+#line.active .point:before{content:"";position:absolute;inset:-34px -16px}
+#line.active .point:is(:hover,:focus-visible){background:#ffd6e4;box-shadow:0 0 0 7px #ffcbe057,0 0 22px 5px #ff99c2}
+#peek{pointer-events:none;position:absolute;bottom:60px;left:0;width:296px;padding:13px 13px 0;background:#fffaf3;color:#643e49;text-align:center;box-shadow:0 12px 44px #0c173885;transform:translateX(-50%) rotate(-2deg);border-radius:2px}
+#peek .pic{width:270px;height:180px}
+#peek span{display:block;padding:12px 0;font:25px/1.24 STKaiti,KaiTi,serif;overflow-wrap:anywhere}
+#peek:after{content:"";position:absolute;bottom:-9px;left:calc(50% - 10px);width:20px;height:20px;transform:rotate(45deg);background:#fffaf3}
+
+#line b:after{content:"";position:absolute;inset:-24px;pointer-events:none;
+ background:radial-gradient(circle,#ffdee9aa,transparent 64%);
+ opacity:calc(.14 + var(--music,0)*.57);transform:scale(calc(.69 + var(--music,0)*.61))}
+
+/* A small invitation on the star field, leaving the photograph unobstructed. */
+#note .sheets{display:grid;align-items:start}
+#note .leaf{grid-area:1 / 1;opacity:0;pointer-events:none}
+#note .leaf.current{opacity:1;pointer-events:inherit}
+#note .leaf div:not(.salute,.sign),#reader article p{
+ text-wrap:wrap;text-align:justify;text-align-last:start;text-justify:inter-character;line-break:strict
+}
+#note .leaf .paragraph,#reader article p{text-indent:2em}
+.lineEnd{white-space:nowrap;font-style:normal}
+#note .leaf .emphasis{color:#ffe1e3}
+#note .leaf .salute{margin-bottom:.42em}
+#note .leaf div+div:not(.salute){margin-top:.38em}
+#note .leaf .salute+div{margin-top:0}
+#note nav,#viewPhoto{display:flex;align-items:center;letter-spacing:1.5px;line-height:1;color:#ffe4e2;font-size:27px;text-shadow:0 1px 7px #091b37}
+#note nav{justify-content:space-between;gap:6px;margin-top:1em;padding-top:.52em;border-top:1px solid #ffdec43b;font-family:"Microsoft YaHei",sans-serif}
+#note nav div{display:flex;align-items:center}
+#note nav button,#viewPhoto{position:relative;text-shadow:inherit;letter-spacing:inherit;height:2.36em;gap:.48em;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+#note nav button{min-width:2.1em}
+#note nav button:disabled,#reader button:disabled{opacity:.28;cursor:default}
+#note nav output{font:1.08em/1 Georgia;color:#fff4eb;text-align:center;min-width:3em}
+#note nav svg,#viewPhoto svg,#reader svg{width:1.06em;height:1.06em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#letterNext svg,#colNext svg{transform:rotate(180deg)}
+#note nav button:enabled:hover,#viewPhoto:hover,#reader button:enabled:hover{color:#fff;filter:drop-shadow(0 0 .3em #ffa4c7)}
+#viewPhoto{z-index:45;left:1520px;top:789px;transform:translate(-50%,-50%);letter-spacing:2px;font:27px/1.45 STKaiti,KaiTi,serif;padding:0 .8em;text-shadow:0 1px 8px #091b37}
+#viewPhoto:after{content:"";position:absolute;bottom:0;width:112%;height:1px;background:linear-gradient(90deg,transparent,#ffdfba99,transparent)}
+#stage.stacked #note nav{font-size:44px}
+@media(max-width:1120px),(max-height:620px){#note nav{font-size:34px}#viewPhoto{font-size:37px}}
+#reader{--edge:clamp(12px,3vw,48px);position:fixed;inset:0;margin:auto;border:1px solid #eadcf033;border-radius:16px;padding:0;width:min(97vw,2180px);height:94vh;height:94dvh;max-width:none;max-height:none;background:#102443;color:#fff6e9;overflow:hidden;box-shadow:0 18px 80px #050917a3}
+#reader[open]{display:flex;flex-direction:column}
+#reader::backdrop{background:#030c20d9}
+#reader header,#reader nav{display:flex;align-items:center}
+#reader header{min-height:58px;justify-content:space-between;padding:0 var(--edge);border-bottom:1px solid #c9e8ff29}
+#reader strong{font:clamp(16px,1.6vw,23px)/1.3 STKaiti,KaiTi,serif;letter-spacing:1.2px;margin-right:auto;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#reader nav{gap:.5em;margin-right:1em}
+#reader output{font:15px/1.2 system-ui;letter-spacing:.06em;color:#fff7ea;white-space:nowrap}
+#reader button{display:grid;place-items:center;width:44px;height:44px;color:#ffd8dd;flex-shrink:0;font-size:20px;touch-action:manipulation}
+#reader button:focus-visible{outline-offset:-4px}
+#scrollPaper{display:flex;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b699ae #142846;outline:none;background:#081732}
+#framePhoto{margin:auto;overflow:hidden;flex:none}
+#reader.columns #scrollPaper{touch-action:pan-y pinch-zoom}
+#framePhoto img{display:block;max-width:none}
+#reader footer{padding:13px var(--edge);text-align:center;font:clamp(16px,1.5vw,22px)/1.55 STKaiti,KaiTi,serif;letter-spacing:.03em;text-wrap:balance}
+#reader.fullLetter{--letter-inset:clamp(22px,5vw,68px);width:min(92vw,815px);background:#fff8f0;color:#4a2e3c}
+#reader.fullLetter header{padding-left:max(var(--letter-inset),env(safe-area-inset-left));background:#fffaf6;border-bottom:1px solid #cc9d9e55}
+#reader.fullLetter button,#reader.fullLetter button:enabled:hover{color:#8e4e63}
+#reader.fullLetter #scrollPaper{background:linear-gradient(156deg,#fff2ed,transparent 31%,#f3f4fb),#fffbf4;scrollbar-color:#b699ae transparent}
+#reader article{align-self:flex-start;font:clamp(18px,2.2vw,22px)/1.94 STKaiti,KaiTi,"Kaiti SC",serif;letter-spacing:.04em;width:100%;padding:1.8em var(--letter-inset) 2.7em;overflow-wrap:anywhere}
+#reader h2{font:1.35em/1.6 STKaiti,KaiTi,serif;color:#984a61;margin:0 0 .85em}
+#reader p{margin:.72em 0}
+#reader p.emphasis{color:#90415a}
+#reader address{text-align:right;color:#984a61}
+#reader article:after{content:"✦";display:block;text-align:center;margin-top:1em;color:#c69474}
+@media(max-width:650px),(max-height:550px){
+ #reader,#reader.fullLetter{width:100vw;height:100vh;height:100dvh;border:none;border-radius:0}
+ #reader header{padding:env(safe-area-inset-top) max(6px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));min-height:calc(48px + env(safe-area-inset-top))}
+ #reader nav{gap:0;margin-right:0}
+ #reader nav button{width:36px}
+ #reader output{font-size:13px}
+ #reader footer{font-size:15px;line-height:1.45;padding:8px 12px max(8px,env(safe-area-inset-bottom))}
+}
+
+
+/* Phone prints land above their caption, on the same continuous flight. */
+#stage.stacked :is(#prose,#echo){top:var(--verseY);left:960px;transform:translate(-50%,-50%) scale(var(--verseSize))}
+#stage.stacked #viewPhoto{left:960px;top:var(--lensY);font-size:68px;height:2.8em}
+#stage.stacked #viewPhoto:before{content:"";position:absolute;inset:-10px}
+#stage.stacked #steps{transform:translateY(-50%) scale(1.56);top:var(--railY)}
+#stage.stacked #count{font-size:32px;top:-36px;right:50%;transform:translateX(50%);margin-top:0}
+#stage.stacked #albumNav.detail{top:var(--guideY);transform:translateY(-50%)}
+#stage.stacked #albumNav.detail #pickHint{left:50%;transform:translate(-50%,-50%);font-size:49px}
+#stage.stacked #note nav button:after{content:"";position:absolute;inset:-12px 0}
+#cards .distant .pic[data-number]:before{content:attr(data-number);position:absolute;z-index:2;left:0;top:0;background:#172950d9;color:white;font:600 135px/1.32 Georgia;letter-spacing:2px;padding:0 27px 5px;border-radius:0 0 44px 0}
+
+
+/* 880 × 732, printed window 808 × 539. Grain belongs to the stock only. */
+.card{
+  --tint: #9ed4f2e0;
+  --tilt: -5.5deg;
+  --pos: 0px 0px;
+  border-radius:3px;
+  background:
+    linear-gradient(140deg,#fff9ff61,transparent 10%,transparent 88%,#e8ae8030),
+    linear-gradient(30deg,#ae6b5314,transparent 8%,transparent 94%,#c9a2a622),
+    linear-gradient(133deg,transparent 96%,#9c75660f 97%,#fff7df70 98%,transparent),
+    linear-gradient(25deg,transparent 40%,#fffdf62b 66%,transparent 88%),
+    var(--paper-stock,none) var(--pos)/384px 384px,
+    var(--paper);
+  box-shadow:0 3px 0 #dec9ba,0 6px 12px #100c254d,0 30px 54px #1b103970;
+}
+.card:nth-child(odd){--tint:#ffacc1e0;--tilt:4.8deg;--pos:132px 88px}
+.card:nth-child(3n+1){--pos:-91px 142px;--tilt:-3.8deg}
+.card:nth-child(5n+2){--pos:197px -86px;--tilt:3.2deg}
+.card .pic{
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 1px 1px #fffef2,0 -1px 1px #96796e8a;
+}
+.card .pic:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  box-shadow:inset 0 2px 5px #2610374d,inset 1px 1px 2px #4b332c52;
+  pointer-events:none;
+}
+.card .sheen{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  opacity:0;
+  background:linear-gradient(121deg,transparent 30%,#fff8ee23 43%,#fff5dc45 48%,#fff5dc1c 56%,transparent 68%);
+  pointer-events:none;
+}
+.card .caption{
+  text-align:center;
+  font:normal 53px/152px "STXingkai","华文行楷","STKaiti","KaiTi",serif;
+  color:#65404a;
+  letter-spacing:3px;
+  text-shadow:0 .8px .3px #6a413354;
+  white-space:nowrap;
+}
+.card .tape,.card:nth-child(odd) .tape{
+  position:absolute;
+  top:-32px;
+  left:322px;
+  width:236px;
+  height:67px;
+  z-index:2;
+  background:transparent;
+  box-shadow:none;
+  transform:rotate(var(--tilt));
+  box-shadow:0 3px 3px #52273c1c;
+}
+.card .tape:before,.card .tape:after{
+  position:absolute;
+  content:"";
+  inset:0;
+  clip-path:polygon(0 1%,100% 0,99% 8%,100% 14%,98.9% 24%,99.7% 32%,98.8% 41%,99.7% 52%,98.8% 63%,100% 73%,99% 84%,100% 98%,0 100%,1% 91%,0 84%,1.2% 76%,0 67%,1.2% 58%,0 49%,1% 40%,0 34%,1.6% 24%,0 13%,1% 9%);
+}
+.card .tape:before{
+  background:
+    radial-gradient(circle,#fffdfa 5.6px,transparent 6.6px) center/14.2857% 100% repeat-x,
+    linear-gradient(103deg,#f3fbff22 8%,#fff4 11%,transparent 13%,transparent 72%,#72496711 75%,#fff3 76%,transparent 79%),
+    var(--tint);
+  box-shadow:inset 1px 1.4px 1px #fff6,inset 0 -1px 1px #96667238;
+}
+.card .tape:after{
+  background:var(--paper-stock,none) var(--pos)/240px 240px;
+  opacity:.12;
+}
+.card:after,.card:nth-child(3n+1):after{
+  content:"";
+  position:absolute;
+  width:118px;
+  height:94px;
+  left:33px;
+  bottom:28px;
+  background:var(--paper-gold,none) center/contain no-repeat;
+  transform:rotate(-9deg);
+  pointer-events:none;
+}
+.card:nth-child(3n+1):after{
+  background-image:var(--paper-knot,none);
+  width:125px;
+  height:97px;
+  left:24px;
+  bottom:27px;
+  transform:rotate(-13deg);
+}
+.card:nth-child(3n):after{
+  background-image:var(--paper-blossom,none);
+  width:144px;
+  height:109px;
+  left:auto;
+  right:8px;
+  bottom:21px;
+  transform:rotate(-10deg);
+}
+/* Suppress expensive shadow layers on the tiny orbit prints. */
+.card.distant{box-shadow:0 23px 40px #090b3638;background:#fff8ee}
+.card.distant .tape,.card.distant:after{filter:none}
+.card.distant .tape:after,.card.distant .pic:after,.card.distant .sheen{display:none}
+
+.card .rim{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .21s ease-out;
+  box-shadow:0 0 0 8px #ffe8c7,0 0 54px 18px #ffbfdbb0,0 26px 86px #0e183aca}
+#cards.picking .card.hot .rim{opacity:1}
+#cards .card.near:hover .rim{opacity:.14}
+#peek .sheen{display:none}
+.cameo,.departing{position:absolute;z-index:3;width:336px;height:360px;pointer-events:none}
+.card.distant .cameo,.card:not([data-mount="edge"]):after{display:none}
+.card:nth-child(even):after{left:39px;right:auto;background-image:var(--paper-gold);width:79px}
+.card:nth-child(16):after{left:27px;background-image:var(--paper-knot);width:121px}
+.card[data-mount="left"] .caption{padding-left:70px}
+.card[data-mount="right"] .caption{padding-right:70px}
+.card:nth-child(odd){--tint:#a9dafaeb}
+.card:nth-child(even){--tint:#ffb2c9de}
+#sound[aria-pressed="true"] .muted,#sound[aria-pressed="false"] .waves{display:none}
+
+/* A matched strip and a single corner print, opposite the moving subject. */
+.card.keepsake .tape{top:-36px}
+.card.keepsake .tape:before{
+ background:linear-gradient(102deg,#fdf9ec27,transparent 43%,#ffffff26 74%,transparent 80%),var(--tape-art) center / 100% 100% no-repeat;
+ opacity:.96;
+}
+.card.keepsake .tape:after{opacity:.135}
+.card.keepsake[data-corner]:after{
+ display:block;
+ background:var(--corner-art) center / contain no-repeat;
+ bottom:28px;width:130px;height:96px;left:24px;right:auto;
+ transform:rotate(-6deg);opacity:.93;
+}
+.card.keepsake[data-corner="right"]:after{
+ left:auto;right:24px;transform:rotate(5deg)
+}
+.card.keepsake[data-mount] .caption{padding:0}
+.card.keepsake.distant:after{display:none}
+
+</style></head>
+<body>
+<main id="stage" aria-label="粉蓝星河">
+  <div id="cosmos" aria-hidden="true"></div>
+  <canvas id="universe" width="1920" height="1080"></canvas>
+  <canvas id="air" width="1920" height="1080"></canvas>
+  <canvas id="garden" width="1920" height="1080" hidden aria-hidden="true"></canvas>
+  <canvas id="refrain" width="1440" height="810" hidden aria-hidden="true"></canvas>
+  <section id="orbit" aria-hidden="true"></section>
+  <section id="cards" aria-label="回忆相册"></section>
+  <div id="dedication"></div>
+  <template id="letterhead">
+    <svg class="bud" viewBox="0 0 380 80" aria-hidden="true">
+      <g fill="none" stroke="#ffdfba" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M190 49C145 74 119 31 61 43Q43 49 24 42M155 56Q140 31 122 37Q134 44 155 56M140 51Q118 46 103 62Q126 65 140 51M190 49C239 72 256 32 317 43Q337 49 356 42M220 55Q238 31 254 38Q239 45 220 55M241 52Q259 44 277 62Q256 65 241 52"/>
+        <g transform="translate(148 5) rotate(9 42 48)">
+        <path stroke="#ffc9d6" stroke-width="2.6" fill="#fc779638" d="M41 47C32 50 15 47 7 30Q15 28 16 15Q21 8 35 11Q45 8 48 16Q58 17 61 23Q50 29 53 36Q53 43 41 47Z"/>
+        <path stroke="#ffe0e4" d="M12 29Q36 29 41 47Q28 26 57 21M17 26Q35 10 47 23C51 29 28 34 24 26Q21 20 35 21Q44 22 34 26M30 29Q22 16 44 15M27 45Q43 48 57 38Q55 51 41 48"/>
+        </g>
+      </g>
+      <g class="answer" transform="translate(56 44) rotate(-9)" fill="#b4e6ff">
+        <ellipse rx="7.8" ry="5.1" transform="rotate(-26)"/>
+        <path d="M5-2V-31H8C8-23 25-21 16-9C18-17 11-17 8-20V-2Z"/>
+      </g>
+      <g class="answer" transform="translate(314 42) rotate(10)" fill="#ffc2dc">
+        <ellipse rx="7.8" ry="5.1" transform="rotate(-26)"/>
+        <path d="M5-2V-31H8C8-23 25-21 16-9C18-17 11-17 8-20V-2Z"/>
+      </g>
+      <path fill="#fff1d8" d="M24 28Q25 41 35 42Q25 43 24 56Q23 43 13 42Q23 41 24 28M356 28Q357 41 367 42Q357 43 356 56Q355 43 345 42Q355 41 356 28M214 9Q215 17 221 18Q215 19 214 27Q213 19 207 18Q213 17 214 9"/>
+    </svg>
+  </template>
+  <div id="echo" class="ink" aria-hidden="true" hidden></div>
+  <div id="prose" class="ink"></div>
+  <div id="steps"><canvas id="tart" width="472" height="348" aria-label="蛋挞"></canvas><div id="line"></div><canvas id="peace" width="472" height="348" aria-label="王平安"></canvas><span id="count"></span></div>
+  <div id="albumNav" hidden>
+    <span id="seenCount"></span>
+    <div id="pickHint"></div>
+  </div>
+  <article id="note" class="ink letter" aria-label="写给你的信" hidden></article>
+  <button id="roseKey" aria-label="轻触花束，去看花海" hidden></button>
+  <canvas id="last" width="1920" height="1080"></canvas>
+  <div id="ending"></div>
+  <button id="endRose" aria-label="触碰玫瑰，回到封面" hidden></button>
+
+  <section id="cover">
+    <button id="start" aria-label="轻触玫瑰，开始播放" disabled><span>星光汇聚中</span></button>
+    <div id="mode" role="group" aria-label="播放方式">
+      <button aria-pressed="true" title="手动讲解，点击照片自由选择观看顺序">自由选片</button>
+      <button aria-pressed="false" title="每张停留 15 秒，全程自动播放">定时播放 · 5′20″</button>
+    </div>
+  </section>
+</main>
+<div id="status" role="status"></div>
+<div id="tools">
+<span id="clock" hidden></span>
+<button id="sound"><svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z"/><path class="waves" d="M16 8Q20 12 16 16M19 5Q25 12 19 19"/><path class="muted" d="M17 9L23 15M17 15L23 9"/></svg></button>
+<button id="play" aria-label="播放或暂停" title="播放或暂停（空格）"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
+<button id="again" title="回到开场" aria-label="回到开场"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg></button>
+<button id="full" aria-label="切换全屏" title="切换全屏（F）"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</div>
+<style>
+#veil{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:auto;padding:24px;text-align:center;background:radial-gradient(ellipse at 10% 115%,#91457080,transparent 55%),radial-gradient(ellipse at 90% -15%,#368dd586,transparent 60%),#0d1a3d;color:#fff5f5}
+#veil[hidden],#veil [hidden]{display:none}
+#veil .v-star{color:#ffcbdb;font:48px Georgia,serif;text-shadow:-42px -20px 5px #ffefbc,44px 9px 4px #bae4ff,0 0 30px #ffb3d7;animation:glimmer 2s ease-in-out infinite alternate}
+#veil h1{font:normal 24px/1.55 STKaiti,KaiTi,serif;letter-spacing:.12em;margin:20px 0 13px}
+#veil label,#veil p{font:14px/1.8 system-ui,sans-serif;color:#dce5ff;display:block;margin:0 auto 1em;max-width:25em}
+#veil progress{width:min(220px,72vw);height:4px;accent-color:#ffc2d9}
+#veil input,#veil button{display:block;margin:14px auto 0;border:1px solid #efdaff70;border-radius:24px;background:#0d1a3d66;color:white;padding:12px 18px;font-size:16px;max-width:100%;width:min(310px,76vw)}
+#veil button{cursor:pointer;background:#ffdbdf;color:#302145;width:auto;padding:10px 36px}
+@keyframes glimmer{to{opacity:.6;transform:scale(.9)}}
+@media(prefers-reduced-motion:reduce){#veil .v-star{animation:none}}
+</style>
+<section id="veil"><div><div class="v-star" aria-hidden="true">✦</div>
+<h1 id="heading" role="status">星光汇聚中</h1>
+<progress id="meter" aria-label="载入进度"></progress>
+<form hidden id="unlock" autocomplete="off">
+<label for="code">请打开收到的完整链接，或粘贴链接中 # 后的分享码。</label>
+<input id="code" type="password" autocomplete="off" spellcheck="false" placeholder="分享码" required>
+<button type="submit">打开星河</button></form>
+<button id="retry" hidden>重新加载</button>
+<noscript>请用启用了 JavaScript 的浏览器打开这封信。</noscript>
+</div></section>
+<script>
+(()=>{
+'use strict'
+const $=id=>document.getElementById(id),veil=$('veil'),form=$('unlock'),heading=$('heading'),meter=$('meter'),retry=$('retry')
+const wait=ms=>new Promise(ok=>setTimeout(ok,ms))
+const url=(data,type='image/webp')=>URL.createObjectURL(new Blob([data],{type}))
+const showForm=message=>{veil.hidden=false;heading.textContent=message;form.hidden=false;meter.hidden=true}
+window.loadFailed=e=>{console.error(e?.stack||e?.message||'load error');veil.hidden=false;heading.textContent='加载中断，请检查网络';form.hidden=true;meter.hidden=true;retry.hidden=false}
+retry.onclick=()=>location.reload()
+form.onsubmit=e=>{e.preventDefault();const next=$('code').value.trim().split('#').pop();if(!/^[\w-]{43}$/.test(next))return showForm('请检查分享码');history.replaceState(null,'','#'+next);location.reload()}
+window.addEventListener('hashchange',()=>location.reload())
+const keyText=location.hash.slice(1)
+if(!/^[\w-]{43}$/.test(keyText))return showForm('一封星光来信')
+if(!window.crypto?.subtle){heading.textContent='请用系统浏览器打开完整链接';meter.hidden=true;return}
+let key
+async function download(name,progress){
+ for(let attempt=0;attempt<3;attempt++){
+  const ctl=new AbortController()
+  let reset,timer
+  reset=()=>{clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),22000)}
+  try{
+   reset()
+   const response=await fetch('./'+name+'.bin',{signal:ctl.signal,cache:attempt?'reload':'default'})
+   if(!response.ok)throw Error('http')
+   if(!response.body?.getReader)return await response.arrayBuffer()
+   const reader=response.body.getReader(),blocks=[]
+   let count=0
+   for(;;){
+    const {done,value}=await reader.read()
+    if(done)break
+    reset();blocks.push(value);count+=value.length
+    if(progress)progress(count,Number(response.headers.get('content-length')))
+   }
+   return await new Blob(blocks).arrayBuffer()
+  }catch(err){if(attempt===2)throw err;await wait(500*(attempt+1))}
+  finally{clearTimeout(timer)}
+ }
+}
+async function openFile(name,progress){
+ const data=await download(name,progress)
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(data,0,12),additionalData:new TextEncoder().encode('star-v1/'+name)},key,new Uint8Array(data,12))
+}
+const cache=new Map()
+function asset(name,type){
+ if(!cache.has(name))cache.set(name,openFile(name).then(bytes=>url(bytes,type)).catch(err=>{cache.delete(name);throw err}))
+ return cache.get(name)
+}
+async function run(){
+ const raw=Uint8Array.from(atob(keyText.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0))
+ key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+ let data
+ try{
+  data=await openFile('first',(n,total)=>{if(total>0)meter.value=.78*n/total})
+ }catch(err){if(err.name==='OperationError')return showForm('请检查分享码');throw err}
+ const start=new DataView(data).getUint32(0,true)
+ const {story,lens}=JSON.parse(new TextDecoder().decode(new Uint8Array(data,4,start)))
+ let offset=start+4
+ const [sky,cats,...photos]=lens.map(n=>{const u=url(new Uint8Array(data,offset,n));offset+=n;return u})
+ story.memories.forEach((m,i)=>m[2]=photos[i])
+ window.story=story
+ window.inlineAssets={sky,cats,album:'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='}
+ window.originalPic=i=>asset('p'+i,'image/jpeg')
+ window.gardenPic=()=>asset('garden','image/webp')
+ document.documentElement.style.setProperty('--star-sky','url("'+sky+'")')
+ meter.value=.82
+ let revealed=false,done=false
+ window.revealCover=()=>{revealed=true;veil.hidden=true;if(!done)$('start').firstElementChild.textContent='配乐载入中'}
+ window.songReady=openFile('sound',(n,total)=>{
+  if(!total)return
+  if(!revealed)meter.value=.82+.18*n/total
+  else $('start').firstElementChild.textContent='配乐载入中 '+Math.min(100,Math.round(100*n/total))+'%'
+ }).then(bytes=>url(bytes,'audio/mpeg')).catch(()=>'').finally(()=>done=true)
+ const js=document.createElement('script')
+ js.src='./show.js';js.onerror=window.loadFailed;document.body.append(js)
+}
+run().catch(window.loadFailed)
+})()
+</script>
+</body></html>
